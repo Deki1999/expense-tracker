@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Expense Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Track daily expenses with categories, running total and localStorage."
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>Expense Tracker</h1>
+        <p class="muted">Track your daily spending and stay on budget.</p>
+      </header>
+
+      <!-- Summary -->
+      <section class="summary">
+        <div class="summary-card">
+          <span class="label">Total spent</span>
+          <span class="value" id="totalAmount">€0.00</span>
+        </div>
+      </section>
+
+      <!-- Add form -->
+      <section class="card">
+        <h2>Add expense</h2>
+        <form id="expenseForm" class="form">
+          <div class="row">
+            <div class="field">
+              <label for="title">Title</label>
+              <input
+                id="title"
+                name="title"
+                type="text"
+                placeholder="Groceries, Coffee, Rent..."
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="amount">Amount (€)</label>
+              <input
+                id="amount"
+                name="amount"
+                type="number"
+                step="0.01"
+                min="0"
+                placeholder="0.00"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category">
+                <option value="general">General</option>
+                <option value="food">Food</option>
+                <option value="transport">Transport</option>
+                <option value="bills">Bills</option>
+                <option value="fun">Fun</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" />
+            </div>
+          </div>
+
+          <div class="end">
+            <button type="submit" class="btn">Add</button>
+            <button type="button" id="clearAll" class="btn ghost">Clear all</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- List -->
+      <section class="card">
+        <div class="list-header">
+          <h2>Expenses</h2>
+          <span class="muted" id="countLabel">No items yet</span>
+        </div>
+
+        <ul id="expenseList" class="list"></ul>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
